@@ -1,0 +1,234 @@
+:root {
+  --primary: #6366f1;
+  --bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --danger: #ff4d4f;
+  --success: #52c41a;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  overflow: hidden; /* Убираем общий скролл страницы */
+}
+
+.kanban-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* ШАПКА */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+
+.search-bar {
+  padding: 10px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  width: 300px;
+  outline: none;
+  transition: 0.2s;
+}
+.search-bar:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+
+/* ФОРМА ДОБАВЛЕНИЯ */
+.add-form {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.add-form input {
+  padding: 10px 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  outline: none;
+}
+
+.add-form button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.add-form button:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* СЕТКА КОЛОНОК 2x2 */
+.board {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 колонки */
+  grid-template-rows: 1fr 1fr;    /* 2 ряда */
+  gap: 20px;
+  flex: 1; /* Занимает всё свободное место */
+  overflow: hidden;
+}
+
+.column {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  min-height: 0; /* Важно для скролла внутри */
+}
+
+.col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 0 5px;
+}
+
+.col-header h3 { margin: 0; font-size: 1.1rem; font-weight: 700; color: #374151; }
+.count { background: #e5e7eb; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; color: #4b5563; }
+
+/* СПИСОК ЗАДАЧ */
+.task-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Кастомизация скроллбара */
+.task-list::-webkit-scrollbar { width: 6px; }
+.task-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+
+/* КАРТОЧКА */
+.task-card {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid transparent;
+  transition: 0.2s;
+  cursor: grab;
+  touch-action: none;
+}
+
+.task-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.card-top h4 { margin: 0; font-size: 1rem; color: var(--text-main); }
+
+.task-card p { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 12px 0; line-height: 1.4; }
+
+.deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  background: #f3f4f6;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.del-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.del-btn:hover { color: var(--danger); }
+
+/* ЭФФЕКТЫ DND */
+.drag-over { background: rgba(99, 102, 241, 0.05) !important; border: 2px dashed var(--primary) !important; }
+.limit-alert { border: 2px solid rgba(255, 77, 79, 0.3) !important; background: #fff1f0 !important; }
+/* ПОЛЬЗОВАТЕЛИ В ШАПКЕ */
+.user-section { display: flex; align-items: center; gap: 12px; }
+.user-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+.avatar-list { display: flex; gap: 6px; }
+.avatar-item {
+  width: 32px; height: 32px; border-radius: 50%; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: bold; cursor: pointer;
+  transition: 0.2s; border: 2px solid transparent;
+}
+.avatar-item.active { transform: scale(1.1); border-color: var(--primary); box-shadow: 0 0 10px rgba(99,102,241,0.3); }
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-content {
+  background: white; width: 500px; max-height: 80vh; border-radius: 24px;
+  padding: 30px; position: relative; display: flex; flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; cursor: pointer; color: var(--text-muted); }
+
+.assignee-section { margin: 20px 0; display: flex; align-items: center; gap: 10px; }
+.assignee-section select { padding: 5px 10px; border-radius: 8px; border: 1px solid #ddd; }
+
+.comments-area { border-top: 1px solid #eee; padding-top: 20px; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.comments-list { flex: 1; overflow-y: auto; margin-bottom: 15px; padding-right: 10px; }
+.comment-item { background: #f8fafc; padding: 10px; border-radius: 12px; margin-bottom: 10px; }
+.comment-meta { font-size: 0.8rem; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.comment-meta span { color: var(--text-muted); font-size: 0.7rem; }
+.comment-form { display: flex; gap: 10px; }
+.comment-form input { flex: 1; padding: 10px; border: 1px solid #eee; border-radius: 10px; outline: none; }
+.comment-form button { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 10px; cursor: pointer; }
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.comm-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
